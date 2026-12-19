@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuerca Sur · Portal mayorista</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M28 8h44l22 42-22 42H28L6 50z' fill='%234B8EEF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Zalando+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  /* Tokens: neutros, acento y tipografías de Minimalart; estructura de componentes del B2B de Brick (b2b-commerce). */
+  :root{
+    --bg:#F8FAFC; --surface:#FFFFFF; --surface-muted:#F1F5F9;
+    --line:#E2E8F0; --line-strong:#CBD5E1;
+    --ink:#0F172A; --text-2:#475569; --muted:#64748B; --inverse:#F8FAFC;
+    --accent:#4B8EEF; --accent-hover:#3B7DDD; --accent-ink:#1B4F8F; --accent-soft:#E9F1FE; --accent-pale:#B9D4FB;
+    --ok:#45B572; --ok-soft:#E7F6ED; --warn:#EFD243; --warn-soft:#FCF7DA; --danger:#FF4F51; --danger-soft:#FFE2E3;
+    --lila:#7270F5; --lila-soft:#EEEEFE;
+    --r-sm:6px; --r-md:10px; --r-lg:16px; --r-xl:24px;
+    --shadow-lg:0 12px 32px rgba(15,23,42,.12);
+    --display:"Fraunces", Georgia, serif; --sans:"Zalando Sans", system-ui, sans-serif; --mono:"IBM Plex Mono", ui-monospace, monospace;
+    --bot:#4B8EEF; --bot-eye:#E9F1FE;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{-webkit-font-smoothing:antialiased}
+  body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.6;background:var(--bg);color:var(--ink)}
+  a{color:inherit;text-decoration:none}
+  button,select{font:inherit}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+  .overline{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+  /* --- Header (patrón Brick commerce) --- */
+  header{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line)}
+  .head{display:flex;align-items:center;gap:28px;height:72px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .mark{width:44px;height:44px;border-radius:var(--r-md);background:var(--accent);display:grid;place-items:center}
+  .mark svg{width:26px;height:26px}
+  .brand b{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1;display:block}
+  .brand small{display:block;font-size:12px;color:var(--muted);line-height:1.2;margin-top:3px}
+  nav{display:flex;gap:22px;font-size:14px;font-weight:600}
+  nav a{min-height:72px;display:flex;align-items:center;color:var(--text-2)}
+  nav a:hover{color:var(--accent-ink)}
+  nav a.on{color:var(--ink);box-shadow:inset 0 -2px 0 0 var(--accent)}
+  .grow{flex:1}
+  .session{display:flex;align-items:center;gap:10px}
+  .tag{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;border-radius:var(--r-sm);padding:4px 8px;background:var(--surface-muted);color:var(--text-2)}
+  select{height:36px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);padding:0 10px;font-size:14px;color:var(--ink)}
+
+  /* --- Botones --- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s;white-space:nowrap}
+  .btn:disabled{opacity:.5;cursor:default}
+  .btn-lg{height:54px;padding:0 24px;border-radius:12px;font-size:16px}
+  .btn-md{height:44px;padding:0 16px;border-radius:var(--r-md);font-size:14px}
+  .btn-accent{background:var(--accent);color:#fff}
+  .btn-accent:hover:not(:disabled){background:var(--accent-hover)}
+  .btn-outline{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .btn-outline:hover{border-color:var(--ink)}
+  .btn-cut{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .btn-cut:hover{border-color:var(--danger);color:#B3261E}
+  .btn .ico{width:18px;height:18px}
+
+  /* --- Hero --- */
+  main.wrap{padding-top:48px;padding-bottom:140px}
+  .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:stretch}
+  .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;background:var(--accent-soft);color:var(--accent-ink)}
+  h1{font-family:var(--display);font-weight:600;font-size:49px;line-height:1.08;letter-spacing:-.02em;margin:16px 0 14px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lead{font-size:18px;color:var(--text-2);max-width:540px;margin:0 0 28px}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .kpis{background:var(--surface-muted);border-radius:var(--r-xl);padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px}
+  .kpi.wide{grid-column:span 2}
+  .kpi .v{font-family:var(--mono);font-weight:600;font-size:28px;line-height:1.2;margin-top:8px}
+  .kpi .v small{font-size:14px;color:var(--muted);font-weight:500}
+  .kpi .help{font-size:13px;color:var(--muted);margin-top:6px}
+  .bar{height:6px;background:var(--surface-muted);border-radius:999px;margin-top:14px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .6s ease}
+  .alert{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;font-weight:600;background:var(--danger-soft);border-radius:var(--r-sm);padding:6px 10px}
+  .alert::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--danger);flex:none}
+  .price.locked{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--accent-ink)}
+  .login p{color:var(--text-2);font-size:14px;margin:8px 0 16px}
+  .kpi .name{font-family:var(--display);font-size:22px;font-weight:600;margin-top:8px;line-height:1.2}
+
+  /* --- Secciones --- */
+  .sec{margin-top:64px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+  h2{font-family:var(--display);font-weight:600;font-size:31px;letter-spacing:-.01em;margin:0}
+  .link{font-size:14px;font-weight:600;color:var(--accent-ink)}
+
+  .orders{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);overflow:hidden}
+  .order{display:grid;grid-template-columns:170px 1fr 160px 210px;gap:16px;align-items:center;padding:16px 20px;border-top:1px solid var(--line);transition:background .6s}
+  .order:first-child{border-top:0}
+  .order.nuevo{background:var(--accent-soft)}
+  .order .num{font-family:var(--mono);font-weight:600}
+  .order .sub{font-size:13px;color:var(--muted)}
+  .order .total{font-family:var(--mono);font-weight:600;text-align:right}
+  .order .total .sub{font-family:var(--sans);font-weight:500}
+  .status{justify-self:end;display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--surface-muted);white-space:nowrap}
+  .status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted)}
+  .st-entregado{background:var(--ok-soft)} .st-entregado::before{background:var(--ok)}
+  .st-despachado{background:var(--accent-soft)} .st-despachado::before{background:var(--accent)}
+  .st-en_preparacion,.st-aprobado{background:var(--warn-soft)} .st-en_preparacion::before,.st-aprobado::before{background:#C9A800}
+  .st-pendiente_validacion{background:var(--lila-soft)} .st-pendiente_validacion::before{background:var(--lila)}
+  .st-rechazado{background:var(--danger-soft)} .st-rechazado::before{background:var(--danger)}
+
+  .products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .prod{display:flex;flex-direction:column;gap:6px;transition:border-color .15s}
+  .prod:hover{border-color:var(--line-strong)}
+  .prod .n{font-weight:600;line-height:1.35}
+  .prod .row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto;padding-top:10px;gap:12px}
+  .price{font-family:var(--mono);font-weight:600;font-size:20px;line-height:1.2}
+  .price small{display:block;font-family:var(--sans);font-size:12px;color:var(--muted);font-weight:500}
+  .stock{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-2);white-space:nowrap}
+  .stock::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+  .stock.low::before{background:#C9A800}
+  .stock.out::before{background:var(--danger)}
+
+  footer{border-top:1px solid var(--line);background:var(--surface)}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px;font-size:13px;color:var(--muted)}
+  .foot img{height:16px;display:block}
+
+  /* --- Botón flotante --- */
+  .fab{position:fixed;right:28px;bottom:28px;z-index:20;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 22px 6px 6px;box-shadow:var(--shadow-lg);cursor:pointer;text-align:left;transition:transform .2s,opacity .2s,border-color .15s}
+  .fab:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+  .fab .bot{width:56px;height:56px;border-radius:50%;background:var(--accent-soft);padding:7px;flex:none}
+  .fab strong{display:block;font-size:15px;line-height:1.2;color:var(--ink)}
+  .fab .fs{font-size:12px;color:var(--muted)}
+  .fab.hidden{opacity:0;transform:scale(.7);pointer-events:none}
+
+  /* --- Panel del asistente --- */
+  .panel{position:fixed;right:28px;bottom:28px;z-index:30;width:400px;max-height:calc(100vh - 56px);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--shadow-lg);overflow:hidden;transform-origin:bottom right;transform:scale(.6);opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.2,.9,.3,1.15),opacity .2s}
+  .panel.open{transform:none;opacity:1;pointer-events:auto}
+  .stage{background:var(--accent-soft);padding:14px 16px 18px;display:flex;flex-direction:column;align-items:center}
+  .stage .top{align-self:stretch;display:flex;justify-content:space-between;align-items:center}
+  .x{width:36px;height:36px;border-radius:8px;border:0;background:transparent;color:var(--text-2);cursor:pointer;display:grid;place-items:center}
+  .x:hover{background:rgba(255,255,255,.75)}
+  .stage .bot{width:156px;height:156px;margin:2px 0 4px}
+  .who{font-family:var(--display);font-size:24px;font-weight:600;line-height:1.1}
+  .state{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2);margin-top:4px;min-height:21px}
+  .state i{width:8px;height:8px;border-radius:50%;background:var(--line-strong);transition:background .2s}
+  .panel[data-mode="listening"] .state i{background:var(--ok)}
+  .panel[data-mode="speaking"] .state i{background:var(--accent)}
+  .panel[data-mode="thinking"] .state i{background:var(--lila)}
+  .tool{margin-top:10px;display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;opacity:0;transform:translateY(4px);transition:.2s}
+  .tool.on{opacity:1;transform:none}
+  .spin{width:10px;height:10px;border:2px solid var(--lila);border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .chat{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:8px;min-height:140px;max-height:280px}
+  .msg{max-width:85%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.45;animation:in .2s ease}
+  .msg.agent{background:var(--surface-muted);align-self:flex-start;border-bottom-left-radius:4px}
+  .msg.user{background:var(--accent);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}}
+  .hints{display:flex;flex-wrap:wrap;gap:6px}
+  .hints .overline{width:100%;margin-bottom:2px}
+  .hint{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--text-2)}
+  .err{color:#B3261E;font-size:13px;padding:0 16px 8px}
+  .p-foot{padding:12px 16px 16px;border-top:1px solid var(--line);display:flex;gap:10px}
+  .p-foot .btn{flex:1}
+
+  .toast{position:fixed;left:50%;top:88px;z-index:40;transform:translate(-50%,-12px);opacity:0;transition:.3s;background:var(--ink);color:var(--inverse);border-radius:var(--r-md);padding:12px 18px;font-size:14px;font-weight:600;box-shadow:var(--shadow-lg);display:flex;gap:10px;align-items:center;pointer-events:none}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  @media (max-width:960px){.hero{grid-template-columns:1fr}.products{grid-template-columns:1fr 1fr}nav{display:none}.order{grid-template-columns:1fr 1fr}.status,.order .total{justify-self:start;text-align:left}h1{font-size:39px}.panel{right:12px;left:12px;width:auto}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap head">
+  <a class="brand" href="#">
+    <span class="mark"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 12h40l19 38-19 38H30L11 50z" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><circle cx="50" cy="50" r="14" fill="none" stroke="#fff" stroke-width="10"/></svg></span>
+    <span><b>Tuerca Sur</b><small>Portal mayorista</small></span>
+  </a>
+  <nav><a class="on" href="#">Inicio</a><a href="#">Catálogo</a><a href="#">Mis pedidos</a><a href="#">Cuenta corriente</a><a href="#">Ayuda</a></nav>
+  <div class="grow"></div>
+  <div class="session"><span class="tag">Demo · sesión</span><select id="clienteSel" aria-label="Cliente con sesión iniciada"></select></div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="pill" id="pill">Portal mayorista</span>
+      <h1 id="saludo">Hola.<br><em>¿Qué reponemos hoy?</em></h1>
+      <p class="lead" id="lead">Tus precios, tu crédito y tus pedidos en un solo lugar. Y si estás con las manos ocupadas, pedíselo a Azul por voz.</p>
+      <div class="ctas">
+        <button class="btn btn-lg btn-accent" data-open>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          Hablar con Azul
+        </button>
+        <button class="btn btn-lg btn-outline">Ver catálogo</button>
+      </div>
+    </div>
+    <div class="kpis" id="kpisPublico" hidden>
+      <div class="card kpi wide login">
+        <div class="overline">Clientes mayoristas</div>
+        <div class="name">Ingresá para ver tus precios</div>
+        <p>Tu lista de precios, tu crédito y el seguimiento de tus pedidos.</p>
+        <button class="btn btn-md btn-accent" id="ingresar">Ingresar</button>
+      </div>
+      <div class="card kpi wide">
+        <div class="overline">¿Apurado?</div>
+        <div class="name">Pedíselo a Azul por voz</div>
+        <div class="help">Te identifica con tu CUIT o número de cliente y tu PIN, igual que por teléfono.</div>
+      </div>
+    </div>
+    <div class="kpis" id="kpisCliente">
+      <div class="card kpi wide">
+        <div class="overline">Crédito disponible</div>
+        <div class="v" id="credito">—</div>
+        <div class="bar"><i id="creditoBar" style="width:0"></i></div>
+        <div class="help" id="creditoHelp"></div>
+        <div class="alert" id="creditoAlerta" hidden>Factura vencida: los pedidos nuevos quedan retenidos.</div>
+      </div>
+      <div class="card kpi"><div class="overline">Último pedido</div><div class="v" id="ultimo" style="font-size:22px">—</div><div class="help" id="ultimoHelp"></div></div>
+      <div class="card kpi"><div class="overline">Tu vendedor</div><div class="name" id="vendedor">—</div><div class="help">Lun a vie · 8 a 17 h</div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="secPedidos">
+    <div class="sec-head"><h2>Tus últimos pedidos</h2><a class="link" href="#">Ver todos →</a></div>
+    <div class="orders" id="pedidos"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2 id="tituloProductos">Destacados con tu lista</h2><a class="link" href="#">Ir al catálogo →</a></div>
+    <div class="products" id="productos"></div>
+  </section>
+</main>
+
+<footer><div class="wrap foot">
+  <span>Distribuidora Tuerca Sur es una empresa ficticia para esta demo.</span>
+</div></footer>
+
+<button class="fab" id="fab" data-open aria-label="Hablar con Azul, asistente por voz">
+  <span class="bot" id="botMini"></span>
+  <span><strong>Hablar con Azul</strong><span class="fs">Asistente de pedidos por voz</span></span>
+</button>
+
+<section class="panel" id="panel" data-mode="idle" aria-label="Asistente de voz">
+  <div class="stage">
+    <div class="top"><span class="overline">Asistente · Tuerca Sur</span><button class="x" id="cerrar" aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="bot" id="botGrande"></div>
+    <div class="who">Azul</div>
+    <div class="state"><i></i><span id="estado">Lista para ayudarte</span></div>
+    <div class="tool" id="tool"><span class="spin"></span><span id="toolTxt"></span></div>
+  </div>
+  <div class="chat" id="chat">
+    <div class="hints" id="hints">
+      <span class="overline">Podés pedirle</span>
+      <span class="hint">“¿Dónde está mi último pedido?”</span>
+      <span class="hint">“Repetime el último pedido”</span>
+      <span class="hint">“¿Cuánto crédito me queda?”</span>
+      <span class="hint">“¿Tenés mechas de 8?”</span>
+    </div>
+  </div>
+  <div class="err" id="err" hidden></div>
+  <div class="p-foot">
+    <button class="btn btn-md btn-accent" id="start">Empezar a hablar</button>
+    <button class="btn btn-md btn-cut" id="end" hidden>Cortar</button>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status"><i></i><span id="toastTxt"></span></div>
+
+<script type="module">
+import { Conversation } from 'https://esm.sh/@elevenlabs/client';
+import { montarAzul } from '/static/azul-bot.js';
+
+const AGENT_ID = 'agent_0201ma7f12xfey581mqpt7yvdtk5';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pesos = (n) => new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(n);
+
+const ETIQUETA_ESTADO = { entregado: 'Entregado', despachado: 'Despachado', en_preparacion: 'En preparación', aprobado: 'Aprobado', pendiente_validacion: 'Pendiente de validación', rechazado: 'Rechazado' };
+const CATEGORIA = {
+  TAL: 'Herramientas eléctricas', AMO: 'Herramientas eléctricas', MEC: 'Mechas y brocas', DIS: 'Abrasivos', LIJ: 'Abrasivos',
+  TOR: 'Tornillería', BUL: 'Tornillería', TAR: 'Fijaciones', SIL: 'Adhesivos y selladores', ADH: 'Adhesivos y selladores',
+  CAB: 'Electricidad', TOM: 'Electricidad', CIN: 'Cintas', TEF: 'Plomería', LLA: 'Herramientas de mano', DES: 'Herramientas de mano',
+  MAR: 'Herramientas de mano', NIV: 'Medición', ATO: 'Herramientas de mano', CLA: 'Fijaciones', GUA: 'Seguridad', PIN: 'Pintura',
+};
+const HERRAMIENTAS = {
+  identificar_cliente: 'Verificando tu cuenta', estado_cuenta: 'Mirando tu cuenta corriente', estado_pedido: 'Buscando tus pedidos',
+  ultimo_pedido: 'Trayendo tu último pedido', buscar_productos: 'Buscando en el catálogo', cotizar_pedido: 'Cotizando con tu lista',
+  confirmar_pedido: 'Cargando el pedido', derivar_vendedor: 'Avisando a tu vendedor', info_empresa: 'Consultando',
+};
+
+// ---------------------------------------------------------------- Home
+const SIN_SESION = 'publico';   // versión sin loguear: Azul pide CUIT y PIN
+let clienteId = new URLSearchParams(location.search).get('cliente') || 'C-1001';
+const LEAD_CLIENTE = 'Tus precios, tu crédito y tus pedidos en un solo lugar. Y si estás con las manos ocupadas, pedíselo a Azul por voz.';
+let datos = null;
+let pedidosConocidos = new Set();
+
+async function cargarClientes() {
+  const lista = await (await fetch('/portal/clientes')).json();
+  $('clienteSel').innerHTML = `<option value="${SIN_SESION}" ${clienteId === SIN_SESION ? 'selected' : ''}>Sin sesión (visitante)</option>` + lista.map((c) => `<option value="${esc(c.id)}" ${c.id === clienteId ? 'selected' : ''}>${esc(c.razon_social)}</option>`).join('');
+  $('clienteSel').onchange = (e) => cambiarCliente(e.target.value);
+}
+
+function cambiarCliente(id) {
+  clienteId = id;
+  $('clienteSel').value = id;
+  history.replaceState(null, '', `?cliente=${id}`);
+  pedidosConocidos = new Set();
+  render();
+}
+
+function modoPublico(activo) {
+  $('kpisPublico').hidden = !activo;
+  $('kpisCliente').hidden = activo;
+  $('secPedidos').hidden = activo;
+  $('tituloProductos').textContent = activo ? 'Destacados' : 'Destacados con tu lista';
+}
+
+async function renderPublico() {
+  datos = null;
+  modoPublico(true);
+  const { destacados } = await (await fetch('/portal/publico')).json();
+  $('pill').textContent = 'Portal mayorista · Ferretería industrial';
+  $('saludo').innerHTML = 'Hola.<br><em>Pedí por voz, sin formularios.</em>';
+  $('lead').textContent = 'Distribuidora Tuerca Sur abastece a ferreterías, corralones y buloneras de todo el país. Ingresá con tu cuenta o pedíselo a Azul por voz.';
+  $('productos').innerHTML = destacados.map((d) => `
+    <article class="card prod">
+      <div class="overline">${CATEGORIA[d.sku.slice(0, 3)] ?? 'Ferretería'}</div>
+      <div class="n">${esc(d.descripcion)}</div>
+      <div class="row">
+        <div class="price locked">Precio con tu lista<small>Ingresá para verlo · ${esc(d.unidad)}</small></div>
+        <span class="stock ${d.stock <= 0 ? 'out' : ''}">${d.stock > 0 ? 'Disponible' : 'Sin stock'}</span>
+      </div>
+    </article>`).join('');
+}
+
+async function render() {
+  if (clienteId === SIN_SESION) return renderPublico();
+  modoPublico(false);
+  $('lead').textContent = LEAD_CLIENTE;
+  datos = await (await fetch(`/portal/resumen?cliente_id=${encodeURIComponent(clienteId)}`)).json();
+  if (datos.error) return;
+  const { cliente, credito, pedidos, destacados } = datos;
+  $('pill').textContent = `${cliente.razon_social} · ${cliente.lista}`;
+  $('saludo').innerHTML = `Hola, ${esc(cliente.contacto)}.<br><em>¿Qué reponemos hoy?</em>`;
+  $('credito').innerHTML = `${esc(credito.disponible_texto)} <small>de ${esc(pesos(credito.cupo))}</small>`;
+  $('creditoBar').style.width = `${Math.max(2, Math.round((credito.disponible / credito.cupo) * 100))}%`;
+  $('creditoHelp').textContent = `Usado: ${pesos(credito.usado)} entre deuda y pedidos abiertos`;
+  $('creditoAlerta').hidden = credito.facturas_vencidas === 0;
+  const u = pedidos[0];
+  $('ultimo').textContent = u ? u.numero : '—';
+  $('ultimoHelp').innerHTML = u ? `<span class="status st-${esc(u.estado)}">${ETIQUETA_ESTADO[u.estado] ?? esc(u.estado)}</span>` : '';
+  $('vendedor').textContent = cliente.vendedor;
+
+  const nuevos = pedidosConocidos.size ? pedidos.filter((p) => !pedidosConocidos.has(p.numero)) : [];
+  $('pedidos').innerHTML = pedidos.map((p) => `
+    <div class="order ${nuevos.some((n) => n.numero === p.numero) ? 'nuevo' : ''}">
+      <div><div class="num">${esc(p.numero)}</div><div class="sub">${esc(p.fecha)}</div></div>
+      <div><div>${p.cantidad_items} productos · ${esc(p.entrega)}</div><div class="sub">${esc(p.guia ? `Guía ${p.guia}` : p.motivo || (p.observaciones || []).join(' ') || p.flete)}</div></div>
+      <div class="total">${esc(p.total_texto.replace(' con IVA', ''))}<div class="sub">con IVA</div></div>
+      <span class="status st-${esc(p.estado)}">${ETIQUETA_ESTADO[p.estado] ?? esc(p.estado)}</span>
+    </div>`).join('');
+  for (const n of nuevos) mostrarToast(`Azul cargó el pedido ${n.numero}`);
+  pedidosConocidos = new Set(pedidos.map((p) => p.numero));
+
+  $('productos').innerHTML = destacados.map((d) => `
+    <article class="card prod">
+      <div class="overline">${CATEGORIA[d.sku.slice(0, 3)] ?? 'Ferretería'}</div>
+      <div class="n">${esc(d.descripcion)}</div>
+      <div class="row">
+        <div class="price">${pesos(d.precio_sin_iva)}<small>+ IVA · ${esc(d.unidad)}</small></div>
+        <span class="stock ${d.stock <= 0 ? 'out' : d.stock < 20 ? 'low' : ''}">${d.stock > 0 ? `${d.stock} en stock` : 'Sin stock'}</span>
+      </div>
+    </article>`).join('');
+}
+
+function mostrarToast(txt) {
+  $('toastTxt').textContent = txt;
+  $('toast').classList.add('on');
+  setTimeout(() => $('toast').classList.remove('on'), 4000);
+}
+
+// ---------------------------------------------------------------- Asistente
+let conversation = null;
+let enLlamada = false;   // Azul se pone el headset mientras dura la llamada
+let refresco = null;
+const panel = $('panel');
+montarAzul($('botGrande'), () => ({
+  modo: panel.dataset.mode,
+  voz: conversation?.getOutputVolume?.() ?? 0,
+  entrada: conversation?.getInputVolume?.() ?? 0,
+  auricular: enLlamada,
+}));
+montarAzul($('botMini'), () => ({ modo: 'idle' }));
+
+function setModo(modo, texto) { panel.dataset.mode = modo; $('estado').textContent = texto; }
+
+function burbuja(rol, texto) {
+  if (!texto) return;
+  $('hints')?.remove();
+  const div = document.createElement('div');
+  div.className = `msg ${rol}`;
+  div.textContent = texto;
+  $('chat').appendChild(div);
+  $('chat').scrollTop = $('chat').scrollHeight;
+}
+
+function herramienta(nombre) {
+  if (!nombre) { $('tool').classList.remove('on'); return; }
+  $('toolTxt').textContent = `${HERRAMIENTAS[nombre] || 'Consultando el sistema'}…`;
+  $('tool').classList.add('on');
+}
+
+async function empezar() {
+  $('err').hidden = true;
+  $('start').disabled = true;
+  setModo('thinking', 'Conectando…');
+  try {
+    await navigator.mediaDevices.getUserMedia({ audio: true });
+    // Con sesión: prompt con el cliente ya identificado y saludo por nombre. Sin sesión: pide CUIT y PIN.
+    const id = clienteId === SIN_SESION ? '' : datos.cliente.id;
+    const sesion = await (await fetch(`/portal/sesion?cliente_id=${encodeURIComponent(id)}`)).json();
+    if (!sesion.prompt) throw new Error('No pude preparar la sesión');
+    conversation = await Conversation.startSession({
+      agentId: AGENT_ID,
+      // La sesión del portal identifica al cliente: el prompt y el saludo llegan armados desde el servidor.
+      overrides: { agent: { prompt: { prompt: sesion.prompt }, firstMessage: sesion.saludo } },
+      onConnect: () => { enLlamada = true; setModo('listening', 'Te escucho'); $('start').hidden = true; $('end').hidden = false; $('clienteSel').disabled = true; },
+      onDisconnect: terminar,
+      onError: (m) => { $('err').textContent = `Error: ${m}`; $('err').hidden = false; },
+      onModeChange: ({ mode }) => {
+        if (mode === 'speaking') { herramienta(null); setModo('speaking', 'Hablando'); }
+        else if (panel.dataset.mode !== 'thinking') setModo('listening', 'Te escucho');
+      },
+      onMessage: (m) => {
+        const rol = m.role ?? (m.source === 'ai' ? 'agent' : 'user');
+        burbuja(rol === 'agent' ? 'agent' : 'user', m.message);
+        if (rol !== 'agent') setModo('thinking', 'Pensando…');
+      },
+      onAgentToolRequest: (e) => { setModo('thinking', 'Consultando el sistema'); herramienta(e?.tool_name ?? e?.agent_tool_request?.tool_name); },
+      onAgentToolResponse: () => render(),
+    });
+    refresco = setInterval(render, 2500);
+  } catch (e) {
+    $('err').textContent = e?.name === 'NotAllowedError' ? 'Necesito permiso para usar el micrófono.' : `No pude conectar: ${e?.message || e}`;
+    $('err').hidden = false;
+    terminar();
+  } finally {
+    $('start').disabled = false;
+  }
+}
+
+function terminar() {
+  enLlamada = false;
+  clearInterval(refresco);
+  conversation = null;
+  herramienta(null);
+  setModo('idle', 'Llamada terminada');
+  $('start').hidden = false; $('start').textContent = 'Volver a hablar';
+  $('end').hidden = true;
+  $('clienteSel').disabled = false;
+  render();
+}
+
+function abrir() { panel.classList.add('open'); $('fab').classList.add('hidden'); }
+async function cerrar() { if (conversation) await conversation.endSession(); panel.classList.remove('open'); $('fab').classList.remove('hidden'); }
+
+document.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', abrir));
+$('cerrar').onclick = cerrar;
+$('ingresar').onclick = () => cambiarCliente('C-1001');
+$('start').onclick = empezar;
+$('end').onclick = () => conversation?.endSession();
+
+await cargarClientes();
+await render();
+</script>
+</body>
+</html>
