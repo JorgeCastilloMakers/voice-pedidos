@@ -1,6 +1,5 @@
 // Prompt del agente: una sola plantilla (agent/prompt.md) con el marcador {{sesion}}, que se completa
-// según el canal. El agente en ElevenLabs guarda la versión telefónica (sin variables, así la página de
-// prueba y el teléfono funcionan sin datos extra); el portal pide la suya a /portal/sesion y la manda
+// según el canal. El agente en ElevenLabs guarda la versión telefónica; el portal pide la suya a /portal/sesion y la manda
 // como override al iniciar la llamada; el saludo por nombre va como variable {{saludo}} (primer mensaje del agente).
 import { readFileSync } from 'node:fs';
 
