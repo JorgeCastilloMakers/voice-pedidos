@@ -77,3 +77,19 @@ npm test
 - La clave de la API está guardada como secreto `tuerca-sur-api-key` en ElevenLabs.
 - Prompt: `agent/prompt.md` (copia de lo que está cargado en el agente).
 - Cuenta gratuita: probá primero en **modo texto** desde el panel del agente y guardá los minutos de voz para ensayar.
+
+## Publicar en Vercel (URL fija, sin túnel)
+
+El mismo handler (`src/app.js`) corre en local (`src/server.js`) y como función de Vercel (`api/index.js`); `vercel.json` manda todas las rutas a esa función. Como en Vercel cada request puede caer en una instancia distinta, el estado de la demo (pedidos por voz, cotizaciones, casos y stock) se guarda en **Upstash Redis** como un solo JSON. En local, sin esas variables, sigue en memoria.
+
+1. En Vercel: **Add New → Project**, importar este repo. Framework: *Other*, sin build.
+2. En el proyecto: **Storage → Upstash (Redis) → Create**, plan gratis, y conectarlo al proyecto. Eso crea `KV_REST_API_URL` y `KV_REST_API_TOKEN`.
+3. **Settings → Environment Variables**:
+   - `API_KEY`: el contenido de `.api-key` (tiene que coincidir con el secreto que usa el agente de ElevenLabs).
+   - `GEMINI_API_KEY`: la clave de Gemini.
+4. **Redeploy** para que tome las variables. `GET /health` tiene que responder `"estado":"redis","llm":true`.
+5. Apuntar las herramientas y el LLM propio del agente de ElevenLabs al dominio de Vercel (una sola vez).
+
+Antes de presentar, para volver a los datos de fábrica: `curl -X POST https://<dominio>/demo/reiniciar -H "x-api-key: <API_KEY>"`. Si nadie lo usa, el estado se borra solo a la semana.
+
+Límite conocido: cada request lee y escribe el estado completo, así que dos pedidos confirmados en el mismo instante podrían pisarse. Para una demo no pasa; para producción iría una base de datos de verdad.

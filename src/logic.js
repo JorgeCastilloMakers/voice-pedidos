@@ -1,5 +1,6 @@
 // Lógica de negocio de la distribuidora. Funciones puras sobre un "store" en memoria,
-// así se pueden testear sin levantar el servidor.
+// así se pueden testear sin levantar el servidor. Lo que cambia durante la demo (pedidos por voz,
+// cotizaciones, casos, stock) se puede exportar e importar como JSON: ver src/persistencia.js.
 import { randomUUID } from 'node:crypto';
 import { EMPRESA, LISTAS, TRANSPORTES, CLIENTES, PRODUCTOS, PEDIDOS_SEMILLA } from './data.js';
 
@@ -410,5 +411,31 @@ export function crearStore({ ahora = () => new Date(), esperaConfirmacionMs = ES
     cotizarPedido, confirmarPedido, derivarVendedor, infoEmpresa, resumenPortal, catalogoPublico, listaClientesDemo,
     // para el panel de la demo
     _snapshot: () => ({ pedidos: pedidos.filter((p) => p.origen === 'asistente_voz'), derivaciones }),
+    _exportar, _importar,
   };
+
+  // Estado serializable de la demo. Los pedidos semilla no cambian, así que no viajan.
+  function _exportar() {
+    const vigentes = [...cotizaciones.values()].filter((q) => ahora().getTime() - q.creada <= COTIZACION_VIGENCIA_MS);
+    return {
+      version: 1,
+      pedidos: pedidos.filter((p) => p.origen === 'asistente_voz').map((p) => ({ ...p, fecha: p.fecha.toISOString() })),
+      cotizaciones: vigentes.map((q) => ({ ...q, pedido: q.pedido?.numero ?? null })),
+      derivaciones,
+      stock: [...stock],
+      proximoPedido,
+      proximaDerivacion,
+    };
+  }
+
+  function _importar(estado) {
+    if (estado?.version !== 1) return;
+    for (const p of estado.pedidos) pedidos.push({ ...p, fecha: new Date(p.fecha) });
+    const porNumero = new Map(pedidos.map((p) => [p.numero, p]));
+    for (const q of estado.cotizaciones) cotizaciones.set(q.id, { ...q, pedido: q.pedido ? porNumero.get(q.pedido) ?? null : null });
+    derivaciones.push(...estado.derivaciones);
+    for (const [sku, n] of estado.stock) if (stock.has(sku)) stock.set(sku, n);
+    proximoPedido = estado.proximoPedido;
+    proximaDerivacion = estado.proximaDerivacion;
+  }
 }
