@@ -1,7 +1,7 @@
 # Tuerca Sur · asistente de pedidos por voz (POC)
 
 Demo para el IA Café: un agente de voz de ElevenLabs que atiende a clientes de una distribuidora ferretera
-mayorista **inventada** ("Distribuidora Tuerca Sur"). El modelo de negocio está inspirado en el B2B de Brick:
+mayorista **inventada** ("Distribuidora Tuerca Sur"). El modelo de negocio es el de un B2B mayorista típico:
 lista de precios por cliente, cuenta corriente con cupo, pedido pendiente de validación y flete a liquidar al
 facturar.
 
@@ -27,7 +27,7 @@ Portal web (/portal) ⇄ Agente ElevenLabs ──webhooks (x-api-key)──► t
 | Corralón Los Andes (Graciela) | Cliente 1002 · PIN 5678 | Lista B con descuento, pedido en preparación. |
 | Bulonera El Faro (Ricardo) | Cliente 1003 · PIN 4321 | Factura vencida: el pedido queda retenido. "Quiero negociar el plazo" → deriva a Laura Giménez. |
 
-**Portal web:** `http://localhost:8787/portal` simula la home del portal mayorista con sesión iniciada (se cambia de cliente arriba a la derecha). Usa los tokens de Minimalart (Celeste, neutros, Fraunces + Zalando Sans, IBM Plex Mono para importes) sobre la estructura de componentes del B2B de Brick. El botón "Hablar con Azul" abre el asistente con su mascota (`public/azul-bot.js`): una tuerca hexagonal con dos ojos, en SVG, que respira y mira alrededor en reposo, se estira con la voz al hablar, se acerca al escuchar gira mientras consulta el sistema y se pone un headset al entrar en llamada (se lo saca al cortar). En el selector de arriba a la derecha hay dos versiones: **con sesión** (un cliente elegido) y **sin sesión** ("Sin sesión (visitante)", `?cliente=publico`), una home pública con los destacados sin precio y un botón "Ingresar".
+**Portal web:** `http://localhost:8787/portal` simula la home del portal mayorista con sesión iniciada (se cambia de cliente arriba a la derecha). Usa una paleta celeste y neutros, Fraunces + Zalando Sans para textos e IBM Plex Mono para importes, con componentes típicos de un portal B2B (header, KPIs, lista de pedidos, catálogo). El botón "Hablar con Azul" abre el asistente con su mascota (`public/azul-bot.js`): una tuerca hexagonal con dos ojos, en SVG, que respira y mira alrededor en reposo, se estira con la voz al hablar, se acerca al escuchar gira mientras consulta el sistema y se pone un headset al entrar en llamada (se lo saca al cortar). En el selector de arriba a la derecha hay dos versiones: **con sesión** (un cliente elegido) y **sin sesión** ("Sin sesión (visitante)", `?cliente=publico`), una home pública con los destacados sin precio y un botón "Ingresar".
 
 **Cómo se arma el prompt según el canal.** `agent/prompt.md` es una sola plantilla con el marcador `{{sesion}}`; `src/prompt.js` la completa:
 - **Agente en ElevenLabs (teléfono y página de prueba):** guarda la versión telefónica del prompt. Pide CUIT o número de cliente y PIN y usa `identificar_cliente`. Su primer mensaje es `{{saludo}}` (ver abajo), así que quien inicie la sesión tiene que mandar esa variable.
