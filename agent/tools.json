@@ -1,0 +1,303 @@
+{
+  "_comentario": "Definición de las 9 herramientas webhook del agente. Todas: POST https://<DOMINIO>/tools/<name>, header x-api-key con el secreto de la API, Content-Type application/json, timeout 10 s.",
+  "tools": [
+    {
+      "name": "identificar_cliente",
+      "description": "Identifica al cliente que llama. Usala al principio de la llamada, antes de dar cualquier dato. Necesita CUIT o número de cliente, y el PIN de 4 dígitos. Devuelve cliente_id (usalo en las demás herramientas), razón social, nombre de contacto, vendedor y crédito disponible.",
+      "method": "POST",
+      "url": "https://<DOMINIO>/tools/identificar_cliente",
+      "headers": {
+        "x-api-key": "<secreto: API_KEY>"
+      },
+      "response_timeout_secs": 10,
+      "pre_tool_speech": "auto",
+      "request_body": {
+        "type": "object",
+        "description": "Datos de identificación",
+        "required": [
+          "pin"
+        ],
+        "properties": {
+          "cuit": {
+            "type": "string",
+            "description": "CUIT del cliente, 11 dígitos, con o sin guiones. Omitir si dio número de cliente."
+          },
+          "numero_cliente": {
+            "type": "string",
+            "description": "Número de cliente, por ejemplo 1001. Omitir si dio CUIT."
+          },
+          "pin": {
+            "type": "string",
+            "description": "PIN de 4 dígitos que dijo el cliente."
+          }
+        }
+      }
+    },
+    {
+      "name": "estado_cuenta",
+      "description": "Cuenta corriente del cliente: cupo de crédito, deuda, lo comprometido en pedidos abiertos, crédito disponible y facturas vencidas.",
+      "method": "POST",
+      "url": "https://<DOMINIO>/tools/estado_cuenta",
+      "headers": {
+        "x-api-key": "<secreto: API_KEY>"
+      },
+      "response_timeout_secs": 10,
+      "pre_tool_speech": "force",
+      "request_body": {
+        "type": "object",
+        "description": "Cliente",
+        "required": [
+          "cliente_id"
+        ],
+        "properties": {
+          "cliente_id": {
+            "type": "string",
+            "description": "cliente_id del cliente identificado."
+          }
+        }
+      }
+    },
+    {
+      "name": "estado_pedido",
+      "description": "Estado de los pedidos del cliente. Con numero_pedido devuelve ese pedido; sin número devuelve los 3 más recientes. Incluye estado, transporte, fecha de despacho y número de guía si ya salió, y el motivo si está rechazado.",
+      "method": "POST",
+      "url": "https://<DOMINIO>/tools/estado_pedido",
+      "headers": {
+        "x-api-key": "<secreto: API_KEY>"
+      },
+      "response_timeout_secs": 10,
+      "pre_tool_speech": "force",
+      "request_body": {
+        "type": "object",
+        "description": "Consulta de pedido",
+        "required": [
+          "cliente_id"
+        ],
+        "properties": {
+          "cliente_id": {
+            "type": "string",
+            "description": "cliente_id del cliente identificado."
+          },
+          "numero_pedido": {
+            "type": "string",
+            "description": "Número de pedido si el cliente lo dijo, por ejemplo 20733. Omitir para ver los últimos."
+          }
+        }
+      }
+    },
+    {
+      "name": "ultimo_pedido",
+      "description": "Trae el último pedido del cliente con sus productos, cantidades, precios de hoy y stock. Usala cuando quiera repetir un pedido ('lo mismo que la vez pasada'). Después aplicá los cambios que pida y mandá la lista completa a cotizar_pedido.",
+      "method": "POST",
+      "url": "https://<DOMINIO>/tools/ultimo_pedido",
+      "headers": {
+        "x-api-key": "<secreto: API_KEY>"
+      },
+      "response_timeout_secs": 10,
+      "pre_tool_speech": "force",
+      "request_body": {
+        "type": "object",
+        "description": "Cliente",
+        "required": [
+          "cliente_id"
+        ],
+        "properties": {
+          "cliente_id": {
+            "type": "string",
+            "description": "cliente_id del cliente identificado."
+          }
+        }
+      }
+    },
+    {
+      "name": "buscar_productos",
+      "description": "Busca productos del catálogo con el precio de la lista del cliente (sin IVA) y el stock. Entiende cómo se habla: 'broca de 8', 'tacos del 10', 'cable 2,5'. Si un producto no tiene stock puede traer una alternativa. Devuelve el sku que necesitás para cotizar.",
+      "method": "POST",
+      "url": "https://<DOMINIO>/tools/buscar_productos",
+      "headers": {
+        "x-api-key": "<secreto: API_KEY>"
+      },
+      "response_timeout_secs": 10,
+      "pre_tool_speech": "force",
+      "request_body": {
+        "type": "object",
+        "description": "Búsqueda",
+        "required": [
+          "cliente_id",
+          "consulta"
+        ],
+        "properties": {
+          "cliente_id": {
+            "type": "string",
+            "description": "cliente_id del cliente identificado."
+          },
+          "consulta": {
+            "type": "string",
+            "description": "Lo que busca el cliente, con medida y marca si las dijo. Ej: 'mecha widia 8 mm'."
+          },
+          "limite": {
+            "type": "integer",
+            "description": "Cantidad máxima de resultados, entre 1 y 10. Por defecto 5."
+          }
+        }
+      }
+    },
+    {
+      "name": "cotizar_pedido",
+      "description": "Cotiza un pedido completo: totales con y sin IVA según la lista del cliente, problemas de stock (sin stock o parcial, con alternativa), si alcanza el crédito, y las formas de entrega habilitadas. No crea el pedido: devuelve un cotizacion_id para confirmar_pedido. Si cambia algún producto o cantidad, volvé a cotizar.",
+      "method": "POST",
+      "url": "https://<DOMINIO>/tools/cotizar_pedido",
+      "headers": {
+        "x-api-key": "<secreto: API_KEY>"
+      },
+      "response_timeout_secs": 10,
+      "pre_tool_speech": "auto",
+      "request_body": {
+        "type": "object",
+        "description": "Pedido a cotizar",
+        "required": [
+          "cliente_id",
+          "items"
+        ],
+        "properties": {
+          "cliente_id": {
+            "type": "string",
+            "description": "cliente_id devuelto por identificar_cliente."
+          },
+          "items": {
+            "type": "array",
+            "description": "Todos los productos del pedido.",
+            "items": {
+              "type": "object",
+              "description": "Un producto del pedido",
+              "required": [
+                "sku",
+                "cantidad"
+              ],
+              "properties": {
+                "sku": {
+                  "type": "string",
+                  "description": "Código sku tal como lo devolvió buscar_productos o ultimo_pedido."
+                },
+                "cantidad": {
+                  "type": "integer",
+                  "description": "Cantidad en unidades de venta (cajas, bolsas, unidades, según el producto)."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "confirmar_pedido",
+      "description": "Carga el pedido cotizado. NUNCA en el mismo turno que cotizar_pedido: primero leele al cliente el total con IVA y la entrega, preguntá si lo confirmás y esperá su respuesta. Usala solo después de un sí explícito. El pedido queda pendiente de validación. Devuelve el número de pedido.",
+      "method": "POST",
+      "url": "https://<DOMINIO>/tools/confirmar_pedido",
+      "headers": {
+        "x-api-key": "<secreto: API_KEY>"
+      },
+      "response_timeout_secs": 10,
+      "pre_tool_speech": "auto",
+      "request_body": {
+        "type": "object",
+        "description": "Confirmación",
+        "required": [
+          "cliente_id",
+          "cotizacion_id",
+          "entrega"
+        ],
+        "properties": {
+          "cliente_id": {
+            "type": "string",
+            "description": "cliente_id del cliente identificado."
+          },
+          "cotizacion_id": {
+            "type": "string",
+            "description": "cotizacion_id devuelto por cotizar_pedido."
+          },
+          "entrega": {
+            "type": "object",
+            "description": "Forma de entrega elegida, una de opciones_entrega de la cotización.",
+            "required": [
+              "tipo"
+            ],
+            "properties": {
+              "tipo": {
+                "type": "string",
+                "description": "Tipo de entrega.",
+                "enum": [
+                  "transporte",
+                  "retiro",
+                  "reparto_propio"
+                ]
+              },
+              "codigo": {
+                "type": "string",
+                "description": "Código del transporte (ej. TR-01). Solo si tipo es transporte."
+              }
+            }
+          },
+          "nota": {
+            "type": "string",
+            "description": "Opcional. Pedido especial del cliente para administración, en sus palabras (ej. 'que salga la semana que viene', 'llamar antes de entregar'). Queda anotado en el pedido; no es una promesa de fecha."
+          }
+        }
+      }
+    },
+    {
+      "name": "derivar_vendedor",
+      "description": "Deja un caso para que un vendedor humano llame al cliente. Usala si pide hablar con una persona, quiere negociar precio, plazo o descuento, tiene un reclamo, o no podés resolver lo que pide. Devuelve número de caso y vendedor.",
+      "method": "POST",
+      "url": "https://<DOMINIO>/tools/derivar_vendedor",
+      "headers": {
+        "x-api-key": "<secreto: API_KEY>"
+      },
+      "response_timeout_secs": 10,
+      "pre_tool_speech": "auto",
+      "request_body": {
+        "type": "object",
+        "description": "Derivación",
+        "required": [
+          "motivo"
+        ],
+        "properties": {
+          "cliente_id": {
+            "type": "string",
+            "description": "cliente_id si ya está identificado. Omitir si no."
+          },
+          "motivo": {
+            "type": "string",
+            "description": "Resumen breve de lo que necesita el cliente, para que el vendedor tenga contexto."
+          },
+          "telefono_contacto": {
+            "type": "string",
+            "description": "Teléfono para devolver la llamada, si lo dio."
+          }
+        }
+      }
+    },
+    {
+      "name": "info_empresa",
+      "description": "Datos generales de Distribuidora Tuerca Sur: horario de atención, corte de despacho, IVA y transportes con los que trabaja. No requiere identificar al cliente.",
+      "method": "POST",
+      "url": "https://<DOMINIO>/tools/info_empresa",
+      "headers": {
+        "x-api-key": "<secreto: API_KEY>"
+      },
+      "response_timeout_secs": 10,
+      "pre_tool_speech": "auto",
+      "request_body": {
+        "type": "object",
+        "description": "Sin parámetros relevantes",
+        "required": [],
+        "properties": {
+          "tema": {
+            "type": "string",
+            "description": "Tema de la consulta (horario, despacho, transportes). Opcional."
+          }
+        }
+      }
+    }
+  ]
+}

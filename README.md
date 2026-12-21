@@ -88,11 +88,11 @@ npm test
 
 ## ElevenLabs
 
-- Agente: `agent_0201ma7f12xfey581mqpt7yvdtk5` — "Tuerca Sur · Asistente de pedidos (POC)"
-- Voz: Azul María (rioplatense) · duración máxima 4 min con aviso a los 30 s · `end_call` activo
-- La clave de la API está guardada como secreto `tuerca-sur-api-key` en ElevenLabs.
-- Prompt: `agent/prompt.md` (copia de lo que está cargado en el agente).
-- Cuenta gratuita: probá primero en **modo texto** desde el panel del agente y guardá los minutos de voz para ensayar.
+**Guía paso a paso para crear el agente: [docs/elevenlabs.md](docs/elevenlabs.md).** Las definiciones de las 9 herramientas están en [`agent/tools.json`](agent/tools.json) y el prompt en [`agent/prompt.md`](agent/prompt.md).
+
+- Voz rioplatense, duración máxima 4 min con aviso a los 30 s, `end_call` activo.
+- La clave de la API va como secreto de ElevenLabs en el header `x-api-key` de cada herramienta.
+- Cuenta gratuita: probá primero en **modo texto** (panel del agente o `scripts/simular-llamada.mjs`) y guardá los minutos de voz para ensayar.
 
 ## Publicar en Vercel (URL fija, sin túnel)
 
