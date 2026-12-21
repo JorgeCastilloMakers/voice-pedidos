@@ -423,8 +423,10 @@ async function empezar() {
     if (!sesion.prompt) throw new Error('No pude preparar la sesión');
     conversation = await Conversation.startSession({
       agentId: AGENT_ID,
-      // La sesión del portal identifica al cliente: el prompt y el saludo llegan armados desde el servidor.
-      overrides: { agent: { prompt: { prompt: sesion.prompt }, firstMessage: sesion.saludo } },
+      // El prompt llega armado desde el servidor (con o sin sesión). El saludo va como variable: el primer
+      // mensaje del agente es {{saludo}}, porque ElevenLabs rechaza el override de first_message.
+      overrides: { agent: { prompt: { prompt: sesion.prompt } } },
+      dynamicVariables: { saludo: sesion.saludo },
       onConnect: () => { enLlamada = true; setModo('listening', 'Te escucho'); $('start').hidden = true; $('end').hidden = false; $('clienteSel').disabled = true; },
       onDisconnect: terminar,
       onError: (m) => { $('err').textContent = `Error: ${m}`; $('err').hidden = false; },
