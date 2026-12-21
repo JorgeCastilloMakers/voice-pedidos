@@ -4,8 +4,7 @@
 
 <h1 align="center">Tuerca Sur · asistente de pedidos por voz</h1>
 
-<p align="center"><b>Azul</b> toma pedidos, consulta stock y crédito por voz. POC con ElevenLabs + Gemini.<br>
-<a href="https://voice-pedidos.vercel.app/portal">Demo publicada</a></p>
+<p align="center"><b>Azul</b> toma pedidos, consulta stock y crédito por voz. POC con ElevenLabs + Gemini.</p>
 
 Demo para el IA Café: un agente de voz de ElevenLabs que atiende a clientes de una distribuidora ferretera
 mayorista **inventada** ("Distribuidora Tuerca Sur"). El modelo de negocio es el de un B2B mayorista típico:

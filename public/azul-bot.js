@@ -4,7 +4,7 @@
 // montarAzul(contenedor, estado) dibuja un SVG dentro del contenedor y lo anima en cada frame
 // leyendo estado() → { modo: 'idle'|'listening'|'thinking'|'speaking', voz: 0..1, entrada: 0..1 }.
 // Colores: variables CSS --bot (cuerpo), --bot-eye (ojos) y --bot-gear (headset).
-// estado() puede traer auricular: true para que se ponga el headset (en llamada). Por defecto, Celeste de Minimalart.
+// estado() puede traer auricular: true para que se ponga el headset (en llamada). Por defecto, celeste (#4B8EEF).
 
 const NS = 'http://www.w3.org/2000/svg';
 
